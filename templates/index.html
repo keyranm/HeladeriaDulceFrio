@@ -77,19 +77,24 @@
                         ${{ "%.2f"|format(h.precio|float) }}
                     </span>
 
-                    <div class="d-flex gap-2">
+                </div>
 
-                        <a href="/editar/{{ h.id }}"
-                           class="btn btn-sm btn-outline-primary">
-                            Editar
-                        </a>
+                <div class="d-flex flex-wrap gap-2 mt-3">
 
-                        <a href="/eliminar/{{ h.id }}"
-                           class="btn btn-sm btn-outline-danger btn-eliminar">
-                            Eliminar
-                        </a>
+                    <a href="/detalles/{{ h.id }}"
+                       class="btn btn-sm btn-primary">
+                        Ver detalles
+                    </a>
 
-                    </div>
+                    <a href="/editar/{{ h.id }}"
+                       class="btn btn-sm btn-outline-primary">
+                        Editar
+                    </a>
+
+                    <a href="/eliminar/{{ h.id }}"
+                       class="btn btn-sm btn-outline-danger btn-eliminar">
+                        Eliminar
+                    </a>
 
                 </div>
 

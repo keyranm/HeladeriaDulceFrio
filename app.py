@@ -19,6 +19,7 @@ from logica.index import *
 from logica.crear import *
 from logica.editar import *
 from logica.eliminar import *
+from logica.detalles import *
 
 if __name__ == '__main__':
     app.run(port=3000, debug=True)

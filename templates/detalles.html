@@ -1,0 +1,86 @@
+
+{% extends 'base/layout.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <a href="/" class="btn btn-outline-primary mb-4">
+        ← Volver a los helados
+    </a>
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+        <div class="row g-0">
+
+            <div class="col-md-6">
+                <img
+                    src="{{ url_for('static', filename='upload/' + helado['imagen']) }}"
+                    class="img-fluid w-100 h-100"
+                    style="object-fit: cover; min-height: 400px;"
+                    alt="{{ helado['nombre'] }}"
+                >
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <span class="badge bg-primary mb-3">
+                        Detalles del producto
+                    </span>
+
+                    <h1 class="fw-bold mb-3">
+                        {{ helado['nombre'] }}
+                    </h1>
+
+                    <h3 class="fw-bold mb-4" style="color: #6253b5;">
+                        ${{ "%.2f"|format(helado['precio']|float) }}
+                    </h3>
+
+                    <hr>
+
+                    <p><strong>ID:</strong> {{ helado['id'] }}</p>
+
+                    <p><strong>Sabor:</strong> {{ helado['sabor'] }}</p>
+
+                    <p><strong>Presentación:</strong> {{ helado['presentacion'] }}</p>
+
+                    <p><strong>Stock:</strong> {{ helado['stock'] }} unidades</p>
+
+                    <p>
+                        <strong>Disponibilidad:</strong>
+
+                        {% if helado['disponible'] %}
+                            <span class="badge bg-success">Disponible</span>
+                        {% else %}
+                            <span class="badge bg-danger">No disponible</span>
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Fecha de registro:</strong>
+                        {{ helado['registro_helado'] }}
+                    </p>
+
+                    <hr>
+
+                    <a href="/editar/{{ helado['id'] }}" class="btn btn-primary">
+                        Editar helado
+                    </a>
+
+                    <a href="/" class="btn btn-outline-secondary">
+                        Volver
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
