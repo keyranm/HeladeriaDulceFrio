@@ -3,74 +3,89 @@
 
 {% block content %}
 
-<div class="container mt-4">
+<section class="welcome-section">
+    <div class="welcome-decoration">🍨</div>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 style="color: #302b70;">Gestión de Helados</h2>
-            <p class="text-muted">Administración de productos de Dulce Frío</p>
-        </div>
+    <h1>¡Bienvenido a Dulce Frío!</h1>
 
-        <a href="/crear" class="btn btn-primary">
-            + Nuevo Helado
-        </a>
+    <p>Administra tus productos y mantén organizada tu heladería.</p>
+</section>
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+    <div>
+        <h2 class="section-title">Nuestros helados</h2>
+        <p class="section-subtitle">
+            Aquí puedes consultar y administrar los productos registrados.
+        </p>
     </div>
 
-    <div class="row g-4">
+    <a href="/crear" class="btn btn-primary">
+        + Agregar nuevo helado
+    </a>
 
-        {% for h in heladitos %}
+</div>
 
-        <div class="col-12 col-sm-6 col-md-4">
+<div class="row g-4">
 
-            <div class="card shadow-sm h-100">
+    {% for h in heladitos %}
 
-                <img
-                    src="{{ url_for('static', filename='upload/' ~ h.imagen) }}"
-                    class="card-img-top"
-                    style="height: 220px; object-fit: cover;"
-                    alt="{{ h.nombre }}"
-                >
+    <div class="col-12 col-sm-6 col-lg-4">
 
-                <div class="card-body">
+        <div class="card product-card h-100">
 
-                    <h5 class="card-title" style="color: #302b70;">
+            <img
+                src="{{ url_for('static', filename='upload/' + h.imagen) }}"
+                alt="{{ h.nombre }}"
+            >
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-start mb-3">
+
+                    <h5 class="fw-bold mb-0" style="color: #39316f;">
                         {{ h.nombre }}
                     </h5>
 
-                    <p class="card-text">
-                        <strong>Sabor:</strong> {{ h.sabor }}
-                    </p>
+                    {% if h.disponible %}
+                        <span class="badge rounded-pill text-bg-success">
+                            Disponible
+                        </span>
+                    {% else %}
+                        <span class="badge rounded-pill text-bg-secondary">
+                            No disponible
+                        </span>
+                    {% endif %}
 
-                    <p class="card-text">
-                        <strong>Presentación:</strong> {{ h.presentacion }}
-                    </p>
+                </div>
 
-                    <p class="card-text">
-                        <strong>Precio:</strong> ${{ h.precio }}
-                    </p>
+                <p class="text-muted small mb-2">
+                    🍓 Sabor: {{ h.sabor }}
+                </p>
 
-                    <p class="card-text">
-                        <strong>Stock:</strong> {{ h.stock }}
-                    </p>
+                <p class="text-muted small mb-2">
+                    🍦 Presentación: {{ h.presentacion }}
+                </p>
 
-                    <p class="card-text">
-                        <strong>Disponibilidad:</strong>
+                <p class="text-muted small mb-3">
+                    📦 Stock: {{ h.stock }} unidades
+                </p>
 
-                        {% if h.disponible == 1 %}
-                            <span class="badge bg-success">Disponible</span>
-                        {% else %}
-                            <span class="badge bg-danger">No disponible</span>
-                        {% endif %}
+                <div class="d-flex justify-content-between align-items-center border-top pt-3">
 
-                    </p>
+                    <span class="fw-bold fs-5" style="color: #6253b5;">
+                        ${{ "%.2f"|format(h.precio|float) }}
+                    </span>
 
-                    <div class="mt-3">
+                    <div class="d-flex gap-2">
 
-                        <a href="/editar/{{ h.id }}" class="btn btn-primary btn-sm">
+                        <a href="/editar/{{ h.id }}"
+                           class="btn btn-sm btn-outline-primary">
                             Editar
                         </a>
 
-                        <a href="/eliminar/{{ h.id }}" class="btn btn-danger btn-sm btn-eliminar">
+                        <a href="/eliminar/{{ h.id }}"
+                           class="btn btn-sm btn-outline-danger btn-eliminar">
                             Eliminar
                         </a>
 
@@ -82,17 +97,33 @@
 
         </div>
 
-        {% else %}
-
-        <div class="col-12">
-            <div class="alert alert-info">
-                Todavía no hay helados registrados.
-            </div>
-        </div>
-
-        {% endfor %}
-
     </div>
+
+    {% else %}
+
+    <div class="col-12">
+        <div class="card text-center p-5">
+
+            <div style="font-size: 55px;">🍦</div>
+
+            <h5 class="fw-bold mt-3" style="color: #51449b;">
+                Todavía no hay helados registrados
+            </h5>
+
+            <p class="text-muted small">
+                Comienza agregando el primer producto de tu heladería.
+            </p>
+
+            <div>
+                <a href="/crear" class="btn btn-primary">
+                    Registrar primer helado
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    {% endfor %}
 
 </div>
 

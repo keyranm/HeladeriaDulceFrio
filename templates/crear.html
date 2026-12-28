@@ -3,84 +3,92 @@
 
 {% block content %}
 
-<div class="container mt-4">
+<div class="mb-4">
+    <h2 class="section-title">Registrar nuevo helado</h2>
+    <p class="section-subtitle">
+        Completa la información para agregar un producto a tu heladería.
+    </p>
+</div>
 
-    <div class="card shadow-sm">
+<div class="card">
 
-        <div class="card-header">
-            <h3>Registrar Helado</h3>
-        </div>
+    <div class="card-header">
+        🍦 Información del producto
+    </div>
 
-        <div class="card-body">
+    <div class="card-body p-4">
 
-            <form action="/crear" method="POST" enctype="multipart/form-data">
+        <form action="/crear" method="POST" enctype="multipart/form-data">
 
-                <div class="form-floating mb-3">
-                    <input type="text" name="nombre" class="form-control" placeholder="Corneto" required>
+            <div class="row g-4">
+
+                <div class="col-md-6">
                     <label>Nombre del helado</label>
+                    <input type="text" name="nombre" class="form-control"
+                           placeholder="Ej. Helado de fresa" required>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Sabor</label>
-                    <input type="text" name="sabor" class="form-control" required>
+                <div class="col-md-6">
+                    <label>Sabor</label>
+                    <input type="text" name="sabor" class="form-control"
+                           placeholder="Ej. Fresa, chocolate..." required>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Presentación</label>
-
+                <div class="col-md-6">
+                    <label>Presentación</label>
                     <select name="presentacion" class="form-select" required>
-                        <option value="">Seleccione...</option>
+                        <option value="">Selecciona una presentación</option>
                         <option value="Cono">Cono</option>
                         <option value="Vaso">Vaso</option>
                         <option value="Paleta">Paleta</option>
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Precio ($)</label>
-                    <input type="number" name="precio" class="form-control" min="0.01" step="0.01" required>
+                <div class="col-md-3">
+                    <label>Precio ($)</label>
+                    <input type="number" name="precio" class="form-control"
+                           step="0.01" min="0" placeholder="0.00" required>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Stock</label>
-                    <input type="number" name="stock" class="form-control" min="0" step="1" required>
+                <div class="col-md-3">
+                    <label>Stock</label>
+                    <input type="number" name="stock" class="form-control"
+                           min="0" placeholder="Cantidad" required>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Imagen del helado</label>
-                    <input type="file" name="imagen" accept="image/*" class="form-control" required>
+                <div class="col-md-6">
+                    <label>Imagen del helado</label>
+                    <input type="file" name="imagen" class="form-control"
+                           accept="image/*" required>
                 </div>
 
-                <div class="mb-3">
-
-                    <label class="form-label d-block">Disponibilidad</label>
-
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="disponible" value="1" required>
-                        <label class="form-check-label">Disponible</label>
-                    </div>
-
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="disponible" value="0">
-                        <label class="form-check-label">No disponible</label>
-                    </div>
-
+                <div class="col-md-6">
+                    <label>Disponibilidad</label>
+                    <select name="disponible" class="form-select" required>
+                        <option value="1">Disponible</option>
+                        <option value="0">No disponible</option>
+                    </select>
                 </div>
 
-                <button type="submit" class="btn btn-primary">
-                    Guardar helado
-                </button>
+            </div>
 
-                <a href="/" class="btn btn-secondary">
+            <hr class="my-4">
+
+            <div class="d-flex justify-content-end gap-2">
+
+                <a href="/" class="btn btn-secondary px-4">
                     Cancelar
                 </a>
 
-            </form>
+                <button type="submit" class="btn btn-primary px-4">
+                    Guardar helado
+                </button>
 
-        </div>
+            </div>
+
+        </form>
 
     </div>
-
 </div>
 
 {% endblock %}
