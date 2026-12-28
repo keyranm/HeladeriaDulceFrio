@@ -1,0 +1,108 @@
+
+{% extends 'base/layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h3>Editar Helado</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form action="/editar/{{ helado.id }}" method="POST" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre del helado</label>
+                    <input type="text" name="nombre" class="form-control"
+                    value="{{ helado.nombre }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Sabor</label>
+                    <input type="text" name="sabor" class="form-control"
+                    value="{{ helado.sabor }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Presentación</label>
+
+                    <select name="presentacion" class="form-select" required>
+                        <option value="">Seleccione...</option>
+
+                        <option value="Cono" {% if helado.presentacion == "Cono" %}selected{% endif %}>Cono</option>
+
+                        <option value="Vaso" {% if helado.presentacion == "Vaso" %}selected{% endif %}>Vaso</option>
+
+                        <option value="Paleta" {% if helado.presentacion == "Paleta" %}selected{% endif %}>Paleta</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Precio</label>
+                    <input type="number" name="precio" class="form-control"
+                    value="{{ helado.precio }}" min="0.01" step="0.01" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Stock</label>
+                    <input type="number" name="stock" class="form-control"
+                    value="{{ helado.stock }}" min="0" step="1" required>
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Imagen actual</label>
+
+                    {% if helado.imagen %}
+                    <div class="mb-2">
+                        <img src="{{ url_for('static', filename='upload/' ~ helado.imagen) }}"
+                        width="150" class="img-thumbnail">
+                    </div>
+                    {% endif %}
+
+                    <label class="form-label">Cambiar imagen</label>
+                    <input type="file" name="imagen" accept="image/*" class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label d-block">Disponibilidad</label>
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio"
+                        name="disponible" value="1"
+                        {% if helado.disponible == 1 %}checked{% endif %} required>
+
+                        <label class="form-check-label">Disponible</label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio"
+                        name="disponible" value="0"
+                        {% if helado.disponible == 0 %}checked{% endif %}>
+
+                        <label class="form-check-label">No disponible</label>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Actualizar
+                </button>
+
+                <a href="/" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

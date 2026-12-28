@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS heladeria;
+
+USE heladeria;
+
+CREATE TABLE helados (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(80) NOT NULL,
+    sabor TEXT(30) NOT NULL,
+    presentacion VARCHAR(20),
+    precio DECIMAL(10,2) NOT NULL,
+    stock INT NOT NULL DEFAULT 0,
+    imagen VARCHAR(80) NOT NULL,
+    disponible BOOLEAN NOT NULL DEFAULT TRUE,
+    registro_helado TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
